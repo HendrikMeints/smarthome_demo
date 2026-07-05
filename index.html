@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07111f" />
+  <title>myHome Prototype</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">⌂</span><span>myHome</span></div>
+      <nav>
+        <button class="nav active" data-view="dashboard">⌂ Übersicht</button>
+        <button class="nav" data-view="rooms">▣ Räume</button>
+        <button class="nav" data-view="scenes">✦ Szenen</button>
+        <button class="nav" data-view="garage">▤ Garage</button>
+        <button class="nav" data-view="energy">⚡ Energie</button>
+        <button class="nav" data-view="settings">⚙ Einstellungen</button>
+      </nav>
+      <div class="profile"><div class="avatar">M</div><div><b>Max Mustermann</b><small>System online</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="pageTitle">Guten Morgen, Zuhause ☀</h1><p>Alles im Blick. Alles unter Kontrolle.</p></div>
+        <div class="weather"><span>☁</span><b>12° C</b><small>07:45 · Demo</small></div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="scene-row">
+          <button class="scene-card selected">⌂ Zuhause</button>
+          <button class="scene-card">☾ Nacht</button>
+          <button class="scene-card">▢ Abwesend</button>
+          <button class="scene-card">▰ Filmabend</button>
+          <button class="scene-card danger">⏻ Alles aus</button>
+        </div>
+        <div class="layout">
+          <div>
+            <h2>Räume</h2>
+            <div class="room-grid" id="roomGrid"></div>
+            <h2>Schnellzugriff</h2>
+            <div class="quick-grid" id="quickGrid"></div>
+          </div>
+          <aside class="right-panel">
+            <h2>Wichtige Meldungen</h2>
+            <div class="alert red">☁ <div><b>Rauchmelder Flur</b><small>Rauch erkannt</small></div><span>›</span></div>
+            <div class="alert amber">▯ <div><b>Fenster Küche</b><small>Geöffnet</small></div><span>›</span></div>
+            <div class="alert blue">▤ <div><b>Garagentor</b><small>Geschlossen</small></div><span>›</span></div>
+            <div class="player"><h2>Sonos Wohnzimmer</h2><div class="track"><div class="cover">♪</div><div><b>Chill Out</b><small>Playing from Spotify</small></div></div><div class="controls"><button>◀</button><button class="big" id="playBtn">Ⅱ</button><button>▶</button></div><input type="range" value="55"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="rooms">
+        <button class="back" data-view="dashboard">← Zurück</button>
+        <div class="room-detail">
+          <div class="floorplan">
+            <div class="plan-title">Wohnzimmer</div>
+            <button class="hotspot light" style="left:30%;top:42%">💡</button>
+            <button class="hotspot light" style="left:70%;top:36%">💡</button>
+            <button class="hotspot music" style="left:51%;top:72%">♪</button>
+            <button class="hotspot window" style="left:10%;top:50%">▯</button>
+            <button class="hotspot blind" style="left:84%;top:18%">▤</button>
+          </div>
+          <div class="control-panel">
+            <h2>Licht</h2>
+            <div class="control-row"><span>Deckenleuchte</span><input type="range" value="70"><button class="toggle on"></button></div>
+            <div class="control-row"><span>Stehlampe</span><input type="range" value="40"><button class="toggle on"></button></div>
+            <div class="control-row"><span>LED Spot TV</span><input type="range" value="0"><button class="toggle"></button></div>
+            <h2>Klima / Heizung</h2>
+            <div class="temp-card"><button class="temp-minus">−</button><b><span id="temp">22.5</span>°</b><button class="temp-plus">+</button></div>
+            <h2>Beschattung</h2>
+            <div class="list-row">Rollladen links <span>Geöffnet ›</span></div>
+            <div class="list-row">Rollladen rechts <span>Geöffnet ›</span></div>
+            <h2>Sensoren</h2>
+            <div class="sensor-grid"><div>Fenster<br><b>Geschlossen</b></div><div>Rauch<br><b>OK</b></div><div>Feuchte<br><b>45%</b></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="scenes"><h1>Szenen</h1><div class="scene-library"><div class="big-scene">⌂<b>Zuhause</b><p>Beleuchtung warm, Komforttemperatur aktiv.</p></div><div class="big-scene red">▢<b>Abwesend</b><p>Lichter aus, Sicherheit aktiv.</p></div><div class="big-scene blue">☾<b>Nacht</b><p>Gedimmtes Licht und ruhiger Modus.</p></div><div class="big-scene violet">▰<b>Filmabend</b><p>Rollläden runter, Licht gedimmt, Sonos an.</p></div></div></section>
+      <section class="view" id="garage"><h1>Garage</h1><div class="garage-card"><div class="garage-img"><div class="door"></div></div><h2>Garagentor</h2><p class="status-green">Geschlossen</p><button class="primary" id="garageBtn">Tor öffnen</button><button class="secondary">Licht einschalten</button></div></section>
+      <section class="view" id="energy"><h1>Energie</h1><div class="energy-grid"><div class="metric"><span>Aktuell</span><b>2.45 kW</b></div><div class="metric"><span>Heute</span><b>18.7 kWh</b></div><div class="metric"><span>Monat</span><b>342 kWh</b></div></div><div class="chart"><span style="height:35%"></span><span style="height:50%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:68%"></span><span style="height:42%"></span><span style="height:65%"></span></div></section>
+      <section class="view" id="settings"><h1>Einstellungen</h1><div class="settings-list"><div>Geräte <span>›</span></div><div>Räume <span>›</span></div><div>Benutzer <span>›</span></div><div>Benachrichtigungen <span>›</span></div><div>System <span>›</span></div><div>Sicherung <span>›</span></div></div></section>
+    </main>
+  </div>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
